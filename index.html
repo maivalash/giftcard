@@ -9,26 +9,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f2ee;
-      --paper: #faf7f4;
-      --ink: #3e342f;
+      --bg: #f4efe9;
+      --paper: #faf7f3;
+      --ink: #3d332e;
       --muted: #7a6b63;
       --rose: #b8878c;
       --pine: #2f4a3a;
-      --line: rgba(62, 52, 47, 0.14);
+      --envelope: #e7dcd2;
+      --envelope-dark: #d6c5b7;
+      --line: rgba(61, 51, 46, 0.14);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 56px;
       background: var(--bg);
       color: var(--ink);
       font-family: "Montserrat", sans-serif;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
       min-height: 100vh;
     }
 
@@ -40,77 +41,85 @@
       gap: 20px;
     }
 
-    .card-cover {
-      width: 100%;
-      background: var(--paper);
+    /* Sobre inicial (sin giro 3D de tarjeta ni reverso espejo) */
+    .envelope-box {
+      background: var(--envelope);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 36px 24px;
+      padding: 42px 24px 36px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(62, 52, 47, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 14px 32px rgba(61, 51, 46, 0.12);
+      position: relative;
+      overflow: hidden;
       -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card-cover:hover {
+    .envelope-box:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(62, 52, 47, 0.12);
+      box-shadow: 0 18px 36px rgba(61, 51, 46, 0.16);
     }
 
-    .cover-kicker {
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      background: var(--envelope-dark);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .envelope-brand {
+      position: relative;
       font-size: 11px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--pine);
-      margin-bottom: 10px;
+      margin-top: 26px;
+      margin-bottom: 8px;
     }
 
-    .cover-title {
+    .envelope-title {
+      position: relative;
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(38px, 8vw, 62px);
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: var(--rose);
+      font-size: clamp(32px, 7vw, 44px);
       margin: 0;
-      line-height: 1.05;
-    }
-
-    .cover-sub {
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(30px, 6vw, 44px);
       color: var(--ink);
-      margin: 10px 0 6px;
-      line-height: 1.1;
     }
 
-    .cover-cta {
+    .envelope-cta {
+      position: relative;
       display: inline-block;
       margin-top: 18px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 999px;
       background: var(--pine);
       color: #fff;
       font-size: 12px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
     }
 
-    .reveal {
+    /* Contenido revelado hacia abajo (sin backface-visibility / sin reverso) */
+    .letter {
       display: none;
       flex-direction: column;
       gap: 18px;
-      animation: dropOpen 0.45s ease forwards;
+      animation: openDown 0.45s ease forwards;
     }
 
-    .reveal.is-open {
+    .letter.is-open {
       display: flex;
     }
 
-    @keyframes dropOpen {
+    @keyframes openDown {
       from {
         opacity: 0;
-        transform: translateY(-14px);
+        transform: translateY(-12px);
       }
       to {
         opacity: 1;
@@ -118,12 +127,34 @@
       }
     }
 
-    .cert {
+    .panel {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 28px 24px;
-      box-shadow: 0 12px 30px rgba(62, 52, 47, 0.08);
+      box-shadow: 0 10px 26px rgba(61, 51, 46, 0.07);
+    }
+
+    .gift-header {
+      text-align: center;
+    }
+
+    .gift-header h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(40px, 9vw, 64px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--rose);
+      line-height: 1.02;
+    }
+
+    .gift-header p {
+      margin: 8px 0 0;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(32px, 7vw, 46px);
+      color: var(--ink);
+      line-height: 1.08;
     }
 
     .validity {
@@ -132,13 +163,13 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .xmas-title {
       text-align: center;
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(32px, 7vw, 52px);
+      font-size: clamp(34px, 7.5vw, 54px);
       font-weight: 600;
       color: var(--rose);
       margin: 0;
@@ -148,13 +179,13 @@
     .xmas-sub {
       text-align: center;
       font-family: "Great Vibes", cursive;
-      font-size: clamp(32px, 6.5vw, 46px);
+      font-size: clamp(34px, 7vw, 48px);
       color: var(--ink);
       margin: 4px 0 22px;
       line-height: 1.05;
     }
 
-    .field-label {
+    .label {
       font-size: 11px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -162,7 +193,7 @@
       margin-bottom: 6px;
     }
 
-    .field-box {
+    .box {
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -174,21 +205,13 @@
       margin-bottom: 14px;
     }
 
-    .grid-2 {
+    .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    .includes {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 10px 24px rgba(62, 52, 47, 0.06);
-    }
-
-    .includes h2 {
+    .panel h2 {
       margin: 0 0 12px;
       font-family: "Cormorant Garamond", serif;
       font-size: 28px;
@@ -196,72 +219,84 @@
       color: var(--pine);
     }
 
-    .includes ul {
+    .panel ul {
       margin: 0;
       padding-left: 20px;
-      line-height: 1.8;
+      line-height: 1.85;
       font-size: 15px;
     }
 
-    .contact-bar {
+    .redeem-text {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .links {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 14px;
     }
 
-    .contact-bar a {
-      color: var(--pine);
+    .links a {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--pine);
+      color: #fff;
       text-decoration: none;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .links a.secondary {
+      background: transparent;
+      color: var(--pine);
+      border: 1px solid var(--pine);
     }
 
     @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <section class="card-cover" id="abrirBtn" role="button" tabindex="0" aria-label="Abrir gift card">
-      <div class="cover-kicker">Maiva Lash</div>
-      <h1 class="cover-title">GIFT CARD</h1>
-      <div class="cover-sub">un detalle pensado para ti</div>
-      <span class="cover-cta">Presiona para abrir</span>
+    <section class="envelope-box" id="abrirSobre" role="button" tabindex="0" aria-label="Abrir cartita">
+      <div class="flap" aria-hidden="true"></div>
+      <div class="envelope-brand">Maiva Lash</div>
+      <h1 class="envelope-title">Tienes una cartita</h1>
+      <span class="envelope-cta">Presiona para abrir</span>
     </section>
 
-    <section class="reveal" id="contenidoCard" aria-live="polite">
-      <article class="cert">
+    <div class="letter" id="contenidoCarta" aria-live="polite">
+      <section class="panel gift-header">
+        <h1>GIFT CARD</h1>
+        <p>un detalle pensado para ti</p>
+      </section>
+
+      <section class="panel">
         <div class="validity">Válido hasta 31/01 de 2027</div>
         <h2 class="xmas-title">¡FELIZ NAVIDAD!</h2>
         <div class="xmas-sub">porque te lo mereces</div>
 
-        <div class="field-label">Vale por:</div>
-        <div class="field-box" id="valePor">Lifting de pestañas</div>
+        <div class="label">Vale por:</div>
+        <div class="box">Lifting de pestañas</div>
 
-        <div class="grid-2">
+        <div class="row-2">
           <div>
-            <div class="field-label">Para:</div>
-            <div class="field-box" id="paraTexto">Destinataria</div>
+            <div class="label">Para:</div>
+            <div class="box" id="paraTexto">Destinataria</div>
           </div>
           <div>
-            <div class="field-label">De:</div>
-            <div class="field-box" id="deTexto">Quien envía</div>
+            <div class="label">De:</div>
+            <div class="box" id="deTexto">Quien envía</div>
           </div>
         </div>
+      </section>
 
-        <div class="contact-bar">
-          <span>WhatsApp: <a href="https://wa.me/56942352427" target="_blank" rel="noopener">+56 9 4235 2427</a></span>
-          <span>Instagram: <a href="https://www.instagram.com/maivalash?jplx=enEwcWdwNnRlNTE3&utm_source=qr" target="_blank" rel="noopener">@maivalash</a></span>
-        </div>
-      </article>
-
-      <section class="includes">
+      <section class="panel">
         <h2>Incluye</h2>
         <ul>
           <li>Análisis para diseño personalizado</li>
@@ -270,7 +305,16 @@
           <li>Tinte opcional</li>
         </ul>
       </section>
-    </section>
+
+      <section class="panel">
+        <h2>Canjea tu servicio</h2>
+        <p class="redeem-text">Contáctame para canjear tu servicio y coordinar tu cita:</p>
+        <div class="links">
+          <a href="https://wa.me/56942352427" target="_blank" rel="noopener">WhatsApp +56 9 4235 2427</a>
+          <a class="secondary" href="https://www.instagram.com/maivalash?jplx=enEwcWdwNnRlNTE3&utm_source=qr" target="_blank" rel="noopener">Instagram @maivalash</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -281,20 +325,20 @@
     if (para) document.getElementById("paraTexto").textContent = para;
     if (de) document.getElementById("deTexto").textContent = de;
 
-    const abrirBtn = document.getElementById("abrirBtn");
-    const contenido = document.getElementById("contenidoCard");
+    const btn = document.getElementById("abrirSobre");
+    const carta = document.getElementById("contenidoCarta");
 
-    function abrirGiftCard() {
-      contenido.classList.add("is-open");
-      abrirBtn.style.display = "none";
-      contenido.scrollIntoView({ behavior: "smooth", block: "start" });
+    function abrirCarta() {
+      carta.classList.add("is-open");
+      btn.style.display = "none";
+      carta.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    abrirBtn.addEventListener("click", abrirGiftCard);
-    abrirBtn.addEventListener("keydown", (e) => {
+    btn.addEventListener("click", abrirCarta);
+    btn.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        abrirGiftCard();
+        abrirCarta();
       }
     });
   </script>
